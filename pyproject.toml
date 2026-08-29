@@ -1,0 +1,34 @@
+[project]
+name = "financial-model-parser"
+version = "0.1.0"
+description = "AI-native Excel financial model semantic parser: .xlsx -> Financial Model IR -> Semantic Graph"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+    # Structural parsing engine (P0). Upstream is not on PyPI; pinned to a
+    # known-good commit so third-party drift cannot change Structural Truth.
+    # To internalize further, fork it and point this URL at the fork.
+    "excel-parser @ git+https://github.com/knowledgestack/excel-parser@4834382ab80e72ae726d2bffcf7ba1cf1d5acf73",
+    "openpyxl>=3.1.0",
+    "pydantic>=2.0",
+    "networkx>=3.0",
+    "httpx>=0.24.0",
+    "fastapi>=0.100.0",
+    "uvicorn>=0.20.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0", "pytest-cov>=4.0"]
+
+[project.scripts]
+fmp = "main:cli"
+
+[tool.setuptools]
+py-modules = ["main"]
+
+[tool.setuptools.packages.find]
+include = ["app*", "parser*", "semantic*", "models*", "graph*", "llm*", "query*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
